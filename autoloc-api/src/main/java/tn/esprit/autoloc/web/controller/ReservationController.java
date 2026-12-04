@@ -20,6 +20,7 @@ import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IContratService;
 import tn.esprit.autoloc.service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -76,5 +77,9 @@ public class ReservationController {
             @ApiResponse(responseCode = "409", description = "La réservation a déjà un contrat")})
     public Contrat creerContrat(@PathVariable Long id, @RequestBody Contrat contrat) {
         return contratService.creerContrat(id, contrat);
+    }
+    @GetMapping("/getReservationDate/{date}")
+    public List<Reservation> getReservationDate(@PathVariable LocalDate date) {
+        return reservationService.listReservationByDate(date);
     }
 }

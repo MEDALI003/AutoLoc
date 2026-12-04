@@ -15,11 +15,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
 import tn.esprit.autoloc.web.dto.VehiculeDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -113,5 +115,13 @@ public class VehiculeController {
     @GetMapping("/getDto/{idVehicule}")
     VehiculeDTO getVehiculeDTO(@PathVariable Long idVehicule) {
         return vehiculeService.getVehiculeDTO(idVehicule);
+    }
+    @GetMapping("/getVehiculeCategorie/{categorie}")
+    List<Vehicule> getVehiculeCategorie(@PathVariable CategorieVehicule categorie) {
+        return vehiculeService.getVehiculesCategorie(categorie);
+    }
+    @GetMapping("/getCategorieTarif/{categorie}/{min}/{max}")
+    List<Vehicule>getCategorieTarif(@PathVariable CategorieVehicule categorie, @PathVariable BigDecimal min, @PathVariable BigDecimal max) {
+        return vehiculeService.getVehiculesCategorieAndTarifJournalierBetween(categorie, min, max);
     }
 }

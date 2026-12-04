@@ -1,12 +1,14 @@
 package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IReservationRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -47,6 +49,11 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public void delete(Long id) {
         reservationRepository.delete(chargerReservation(id));   // cascade : contrat puis paiements
+    }
+
+    @Override
+    public List<Reservation> listReservationByDate(LocalDate date) {
+        return IReservationRepository.afficherReservationparDate( date);
     }
 
     private Reservation chargerReservation(Long id) {

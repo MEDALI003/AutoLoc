@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.OperationRefuseeException;
@@ -14,6 +15,7 @@ import tn.esprit.autoloc.repository.IVehiculeRepository;
 import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 
@@ -26,6 +28,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private final IEquipementRepository equipementRepository;
     private final IAgenceRepository iAgenceRepository;
     private final VehiculeMapper vehiculeMapper;
+    // ✅ removed: private final IVehiculeService iVehiculeService;  (caused the circular dependency)
 
     @Override
     @Transactional(readOnly = true)
@@ -98,8 +101,6 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return List.copyOf(chargerVehicule(vehiculeId).getEquipements());
     }
 
-
-
     @Override
     public Vehicule retirerAgence(Long vehiculeId) {
         Vehicule vehicule = chargerVehicule(vehiculeId);
@@ -113,12 +114,27 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     @Override
     public Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence) {
-        Agence newAgence = iAgenceRepository.findById(idAgence).orElseThrow(() -> new ResourceNotFoundException("Vehicule"));;
+        Agence newAgence = iAgenceRepository.findById(idAgence)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence"));   // ✅ message corrigé
         vehicule.setAgence(newAgence);
         return vehiculeRepository.save(vehicule);
     }
 
+    @Transactional(readOnly = true)
+    public VehiculeDTO getVehiculeDTO(Long id) {
+        return vehiculeMapper.toDto(chargerVehicule(id));
+    }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> getVehiculesCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);   // ✅ plus d'appel récursif
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesCategorieAndTarifJournalierBetween(CategorieVehicule categorie, BigDecimal min, BigDecimal max) {
+        return vehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, min, max);
+    }
 
     private Vehicule chargerVehicule(Long id) {
         return vehiculeRepository.findById(id)
@@ -128,19 +144,5 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private Equipement chargerEquipement(Long id) {
         return equipementRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Equipement"));
-    }
-//  //  @Override
-//   // public VehiculeDTO toDTO(Vehicule vehicule) {
-//        VehiculeDTO vehiculeDTO = new VehiculeDTO();
-//        vehiculeDTO.setImmatriculation(vehicule.getImmatriculation());
-//        vehiculeDTO.setMarque(vehicule.getMarque());
-//        vehiculeDTO.setModele(vehicule.getModele());
-//        vehiculeDTO.setTarifJournalier(vehicule.getTarifJournalier());
-//        vehiculeDTO.setNomAgence(vehicule.getAgence().getNom());
-//        return vehiculeDTO;
-//    }
-    public VehiculeDTO getVehiculeDTO(Long id) {
-        Vehicule vehicule=vehiculeRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Vehicule"));
-        return vehiculeMapper.toDto(vehicule);
     }
 }
