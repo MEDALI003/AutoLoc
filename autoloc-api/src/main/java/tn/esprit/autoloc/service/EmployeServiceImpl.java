@@ -55,6 +55,6 @@ public class EmployeServiceImpl implements IEmployeService {
 
     private Employe chargerEmploye(Long id) {
         return employeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Employe", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Employe"));
     }
 }

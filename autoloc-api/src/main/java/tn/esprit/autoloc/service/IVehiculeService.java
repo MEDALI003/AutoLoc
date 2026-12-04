@@ -2,6 +2,7 @@ package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.web.dto.VehiculeDTO;
 
 import java.util.List;
 
@@ -24,4 +25,8 @@ public interface IVehiculeService {
 
 
     Vehicule retirerAgence(Long vehiculeId);
+
+     Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence);
+   // VehiculeDTO toDTO(Vehicule vehicule);
+    public VehiculeDTO getVehiculeDTO(Long id);
 }

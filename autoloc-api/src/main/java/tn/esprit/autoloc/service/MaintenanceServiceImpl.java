@@ -26,7 +26,7 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Transactional(readOnly = true)
     public Maintenance findById(Long id) {
         return maintenanceRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Maintenance", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Maintenance"));
     }
 
     @Override
@@ -38,7 +38,7 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public Maintenance update(Long id, Maintenance maintenance) {
         if (!maintenanceRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Maintenance", id);
+            throw new ResourceNotFoundException("Maintenance");
         }
         maintenance.setIdMaintenance(id);
         return maintenanceRepository.save(maintenance);
@@ -47,7 +47,7 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public void delete(Long id) {
         if (!maintenanceRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Maintenance", id);
+            throw new ResourceNotFoundException("Maintenance");
         }
         maintenanceRepository.deleteById(id);
     }

@@ -51,6 +51,6 @@ public class ReservationServiceImpl implements IReservationService {
 
     private Reservation chargerReservation(Long id) {
         return reservationRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Reservation", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation"));
     }
 }

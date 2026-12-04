@@ -132,16 +132,16 @@ public class AgenceServiceImpl implements IAgenceService {
 
     private Vehicule chargerVehicule(Long id) {
         return vehiculeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicule"));
     }
 
     private Agence chargerAgence(Long id) {
         return agenceRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Agence", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Agence"));
     }
 
     private Employe chargerEmploye(Long id) {
         return employeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Employe", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Employe"));
     }
 }

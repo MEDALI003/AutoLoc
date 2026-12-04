@@ -24,6 +24,6 @@ public class PaiementServiceImpl implements IPaiementService {
     @Override
     public Paiement findById(Long id) {
         return paiementRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Paiement", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Paiement"));
     }
 }

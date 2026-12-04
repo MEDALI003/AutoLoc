@@ -60,7 +60,7 @@ public class ContratServiceImpl implements IContratService {
     @Override
     public Contrat creerContrat(Long reservationId, Contrat contrat) {
         Reservation reservation = reservationRepository.findById(reservationId)
-                .orElseThrow(() -> new ResourceNotFoundException("Reservation", reservationId));
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation"));
         if (reservation.getContrat() != null) {
             throw new OperationRefuseeException("La réservation " + reservationId + " a déjà un contrat");
         }
@@ -98,7 +98,7 @@ public class ContratServiceImpl implements IContratService {
                 .orElseThrow(() -> paiementRepository.existsById(paiementId)
                         ? new OperationRefuseeException(
                                 "Le paiement " + paiementId + " n'appartient pas au contrat " + contratId)
-                        : new ResourceNotFoundException("Paiement", paiementId));
+                        : new ResourceNotFoundException("Paiement"));
         contrat.removePaiement(paiement);   // orphanRemoval : DELETE FROM paiement au commit
     }
 
@@ -110,7 +110,7 @@ public class ContratServiceImpl implements IContratService {
 
     private Contrat chargerContrat(Long id) {
         return contratRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Contrat", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Contrat"));
     }
 
     private static void verifierPaiement(Paiement paiement) {

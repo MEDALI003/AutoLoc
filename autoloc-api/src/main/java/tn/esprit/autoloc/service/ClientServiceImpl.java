@@ -26,7 +26,7 @@ public class ClientServiceImpl implements IClientService {
     @Transactional(readOnly = true)
     public Client findById(Long id) {
         return clientRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Client", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Client"));
     }
 
     @Override
@@ -38,7 +38,7 @@ public class ClientServiceImpl implements IClientService {
     @Override
     public Client update(Long id, Client client) {
         if (!clientRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Client", id);
+            throw new ResourceNotFoundException("Client");
         }
         client.setIdClient(id);
         return clientRepository.save(client);
@@ -47,7 +47,7 @@ public class ClientServiceImpl implements IClientService {
     @Override
     public void delete(Long id) {
         if (!clientRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Client", id);
+            throw new ResourceNotFoundException("Client");
         }
         clientRepository.deleteById(id);
     }

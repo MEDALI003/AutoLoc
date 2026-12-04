@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
+import tn.esprit.autoloc.web.dto.VehiculeDTO;
 
 import java.util.List;
 
@@ -104,5 +105,13 @@ public class VehiculeController {
             @ApiResponse(responseCode = "409", description = "Équipement non affecté à ce véhicule")})
     public Vehicule retirerEquipement(@PathVariable Long id, @PathVariable Long equipementId) {
         return vehiculeService.desaffecterEquipement(id, equipementId);
+    }
+    @PostMapping("/addVehiculeAndAssignToAgence/{idAgence}")
+    Vehicule addVehiculeAndAssignToAgence(@RequestBody Vehicule vehicule,@PathVariable Long idAgence) {
+        return vehiculeService.addVehiculeAndAssignToAgence(vehicule,idAgence);
+    }
+    @GetMapping("/getDto/{idVehicule}")
+    VehiculeDTO getVehiculeDTO(@PathVariable Long idVehicule) {
+        return vehiculeService.getVehiculeDTO(idVehicule);
     }
 }

@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.service;
 
-import jakarta.validation.constraints.Null;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -9,8 +8,11 @@ import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.OperationRefuseeException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
+import tn.esprit.autoloc.web.dto.VehiculeDTO;
+import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
 import java.util.HashSet;
 import java.util.List;
@@ -22,6 +24,8 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     private final IVehiculeRepository vehiculeRepository;
     private final IEquipementRepository equipementRepository;
+    private final IAgenceRepository iAgenceRepository;
+    private final VehiculeMapper vehiculeMapper;
 
     @Override
     @Transactional(readOnly = true)
@@ -107,13 +111,36 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return vehicule;
     }
 
+    @Override
+    public Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence) {
+        Agence newAgence = iAgenceRepository.findById(idAgence).orElseThrow(() -> new ResourceNotFoundException("Vehicule"));;
+        vehicule.setAgence(newAgence);
+        return vehiculeRepository.save(vehicule);
+    }
+
+
+
     private Vehicule chargerVehicule(Long id) {
         return vehiculeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicule"));
     }
 
     private Equipement chargerEquipement(Long id) {
         return equipementRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Equipement", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Equipement"));
+    }
+//  //  @Override
+//   // public VehiculeDTO toDTO(Vehicule vehicule) {
+//        VehiculeDTO vehiculeDTO = new VehiculeDTO();
+//        vehiculeDTO.setImmatriculation(vehicule.getImmatriculation());
+//        vehiculeDTO.setMarque(vehicule.getMarque());
+//        vehiculeDTO.setModele(vehicule.getModele());
+//        vehiculeDTO.setTarifJournalier(vehicule.getTarifJournalier());
+//        vehiculeDTO.setNomAgence(vehicule.getAgence().getNom());
+//        return vehiculeDTO;
+//    }
+    public VehiculeDTO getVehiculeDTO(Long id) {
+        Vehicule vehicule=vehiculeRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Vehicule"));
+        return vehiculeMapper.toDto(vehicule);
     }
 }

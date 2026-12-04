@@ -55,6 +55,6 @@ public class EquipementServiceImpl implements IEquipementService {
 
     private Equipement chargerEquipement(Long id) {
         return equipementRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Equipement", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Equipement"));
     }
 }
