@@ -3,14 +3,28 @@ package tn.esprit.autoloc.exception;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Traduit les exceptions métier en réponses HTTP (format RFC 9457 « problem detail »).
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    /** Bean Validation : un couple (champ -> message) par contrainte violée. */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> handleValidation(MethodArgumentNotValidException ex) {
+        Map<String, String> erreurs = new HashMap<>();
+        ex.getBindingResult().getFieldErrors()
+                .forEach(e -> erreurs.putIfAbsent(e.getField(), e.getDefaultMessage()));
+        return ResponseEntity.badRequest().body(erreurs);
+    }
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleNotFound(ResourceNotFoundException ex) {

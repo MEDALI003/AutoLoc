@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -9,6 +10,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -40,7 +43,21 @@ public class Reservation {
     @Column(nullable = false, length = 20)
     private StatutReservation statut;
 
-    @OneToOne(mappedBy = "reservation", cascade = CascadeType.ALL)
+    // FK client_id
+    @ManyToOne
+    @JoinColumn(name = "client_id")
+    @JsonIgnoreProperties("reservations")
+    private Client client;
+
+    // FK vehicule_id
+    @ManyToOne
+    @JoinColumn(name = "vehicule_id")
+    @JsonIgnoreProperties({"reservations", "equipements", "agence"})
+    private Vehicule vehicule;
+
+    // FK contrat_id
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "contrat_id", unique = true)
     @JsonManagedReference("reservation-contrat")
     private Contrat contrat;
 

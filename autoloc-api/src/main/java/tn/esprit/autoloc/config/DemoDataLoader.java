@@ -8,9 +8,10 @@ import org.springframework.stereotype.Component;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
-import tn.esprit.autoloc.repository.VehiculeRepository;
+import tn.esprit.autoloc.repository.IVehiculeRepository;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
@@ -24,7 +25,7 @@ import java.util.List;
 @ConditionalOnProperty(name = "autoloc.demo-data.enabled", havingValue = "true")
 public class DemoDataLoader implements CommandLineRunner {
 
-    private final VehiculeRepository vehiculeRepository;
+    private final IVehiculeRepository vehiculeRepository;
 
     @Override
     public void run(String... args) {
@@ -34,11 +35,14 @@ public class DemoDataLoader implements CommandLineRunner {
         }
         List<Vehicule> vehicules = List.of(
                 new Vehicule(null, "123 TU 4567", "Peugeot", "208",
-                        CategorieVehicule.CITADINE, new BigDecimal("90.00"), StatutVehicule.DISPONIBLE, new HashSet<>(), null),
+                        CategorieVehicule.CITADINE, new BigDecimal("90.00"), StatutVehicule.DISPONIBLE,
+                        new HashSet<>(), null, new ArrayList<>(), new ArrayList<>()),
                 new Vehicule(null, "201 TU 1122", "Volkswagen", "Passat",
-                        CategorieVehicule.BERLINE, new BigDecimal("150.00"), StatutVehicule.DISPONIBLE, new HashSet<>(), null),
+                        CategorieVehicule.BERLINE, new BigDecimal("150.00"), StatutVehicule.DISPONIBLE,
+                        new HashSet<>(), null, new ArrayList<>(), new ArrayList<>()),
                 new Vehicule(null, "215 TU 9876", "Hyundai", "Tucson",
-                        CategorieVehicule.SUV, new BigDecimal("180.00"), StatutVehicule.MAINTENANCE, new HashSet<>(), null)
+                        CategorieVehicule.SUV, new BigDecimal("180.00"), StatutVehicule.MAINTENANCE,
+                        new HashSet<>(), null, new ArrayList<>(), new ArrayList<>())
         );
         vehiculeRepository.saveAll(vehicules);
         log.info("{} vehicules de demonstration inseres", vehicules.size());

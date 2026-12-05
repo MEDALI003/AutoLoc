@@ -1,15 +1,17 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.engine.internal.Cascade;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -55,6 +57,16 @@ public class Vehicule {
     @JsonIgnoreProperties({"vehicules", "employes"})
     private Agence agence;
 
+    // Côté inverse : la FK vehicule_id est dans la table reservation
+    @OneToMany(mappedBy = "vehicule")
+    @JsonIgnore
+    private List<Reservation> reservations = new ArrayList<>();
+
+    // Côté inverse : la FK vehicule_id est dans la table maintenance
+    @OneToMany(mappedBy = "vehicule")
+    @JsonIgnore
+    private List<Maintenance> maintenances = new ArrayList<>();
+
     public void addEquipement(Equipement equipement) {
         equipements.add(equipement);
         equipement.getVehicules().add(this);
@@ -64,5 +76,4 @@ public class Vehicule {
         equipements.remove(equipement);
         equipement.getVehicules().remove(this);
     }
-    
 }

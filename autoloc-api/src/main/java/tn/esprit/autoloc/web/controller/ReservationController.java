@@ -82,4 +82,5 @@ public class ReservationController {
     public List<Reservation> getReservationDate(@PathVariable LocalDate date) {
         return reservationService.listReservationByDate(date);
     }
+
 }

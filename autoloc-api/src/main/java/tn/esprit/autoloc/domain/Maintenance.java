@@ -5,6 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -32,4 +35,10 @@ public class Maintenance {
 
     @Column(length = 500)
     private String description;
+
+    // FK vehicule_id : véhicule concerné par la maintenance
+    @ManyToOne
+    @JoinColumn(name = "vehicule_id")
+    @JsonIgnoreProperties({"reservations", "equipements", "agence", "maintenances"})
+    private Vehicule vehicule;
 }
